@@ -15,12 +15,17 @@ const UPWORK_FAQS = [
   {
     question: "What is the current Upwork freelancer service fee in 2026?",
     answer:
-      "According to current official Upwork documentation, the freelancer service fee ranges from 0% to 15% per contract. Most standard hourly and fixed-price contracts are charged at 10%. Direct Contracts and Bring-Your-Own (BYO) client relationships are charged at 0%. The exact percentage is locked at the time you submit a proposal or accept an offer.",
+      "According to official Upwork documentation, marketplace freelancer service fees range from 0% to 15% per contract (with 10% often used as an illustrative example). The exact percentage is locked at the time you submit a proposal or accept an offer. Separately, standard Direct Contracts charge 5%, while active Freelancer Plus members pay 0% on Direct Contracts.",
+  },
+  {
+    question: "What is the fee for Upwork Direct Contracts?",
+    answer:
+      "Upwork Direct Contracts (for bringing your own off-platform clients) charge a 5% freelancer service fee on the standard Freelancer Basic plan. Freelancers with an active Freelancer Plus subscription pay a 0% service fee on Direct Contracts.",
   },
   {
     question: "Did Upwork discontinue the 20% to 10% to 5% sliding fee scale?",
     answer:
-      "Yes. The legacy sliding scale based on lifetime billings with a single client ($500 at 20%, $10,000 at 10%, etc.) is no longer the active universal policy. Upwork transitioned to a flat per-contract model (commonly 10%).",
+      "Yes. The legacy sliding scale based on lifetime billings with a single client ($500 at 20%, $10,000 at 10%, etc.) is no longer the active universal policy. Upwork transitioned to a per-contract marketplace fee (0%–15%).",
   },
   {
     question: "Are bonus payments subject to Upwork's platform service fee?",
@@ -30,7 +35,7 @@ const UPWORK_FAQS = [
   {
     question: "How can I convert my net Upwork USD earnings into local currency?",
     answer:
-      "You can toggle the 'Convert take-home to local currency' option in the calculator. Select your destination currency (PKR, INR, PHP, EUR, GBP, CAD, AUD, BDT, NGN) and enter the telegraphic transfer (TT) buying rate provided by your receiving bank or Wise/Payoneer.",
+      "You can toggle the 'Convert take-home to local currency' option in the calculator or use our flagship Payout Planner to chain withdrawal fees and taxes. Select your destination currency (PKR, INR, PHP, EUR, GBP, CAD, AUD, BDT, NGN) and enter the telegraphic transfer (TT) buying rate provided by your receiving bank or Wise/Payoneer.",
   },
 ];
 
@@ -51,7 +56,7 @@ export default function UpworkPage() {
             Upwork • 2026 Rules
           </span>
           <span className="text-xs text-stone-500 font-medium">
-            0% to 15% per contract (10% standard)
+            0%–15% marketplace • 5% Direct (0% Plus)
           </span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
@@ -88,13 +93,16 @@ export default function UpworkPage() {
         </h2>
         <div className="mt-3 space-y-4 text-sm leading-relaxed text-stone-600">
           <p>
-            Unlike the legacy lifetime-billing model (which scaled from 20% down to 5%), current Upwork contracts carry an individual fee locked between <strong>0% and 15%</strong>.
+            Unlike the legacy lifetime-billing model (which scaled from 20% down to 5%), current Upwork marketplace contracts carry an individual fee locked between <strong>0% and 15%</strong> (10% is used below as an illustrative example). Standard Direct Contracts charge <strong>5%</strong>, or <strong>0%</strong> for active Freelancer Plus members. For a full end-to-end estimate including withdrawal fees and tax, use the{" "}
+            <Link href="/payout-planner" className="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800">
+              Freelance Payout Planner
+            </Link>.
           </p>
 
           <div className="rounded-md border border-stone-200 bg-stone-50/70 p-3.5 text-xs text-stone-700">
-            <p className="font-medium text-stone-900">Worked example:</p>
+            <p className="font-medium text-stone-900">Worked example (illustrative 10% marketplace rate):</p>
             <p className="mt-1">
-              For a <strong>$500</strong> milestone with a <strong>$50</strong> bonus at the standard <strong>10%</strong> rate:
+              For a <strong>$500</strong> milestone with a <strong>$50</strong> bonus at an illustrative <strong>10%</strong> marketplace rate:
             </p>
             <ul className="mt-2 list-inside list-disc space-y-1 text-stone-600">
               <li>Gross billed: $500 + $50 = <strong>$550.00</strong></li>
@@ -109,33 +117,33 @@ export default function UpworkPage() {
           {/* Quick Fee Reference Table */}
           <div className="rounded-xl border border-stone-200 bg-white p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2.5">
-              Quick Upwork Fee Breakdown Table (10% vs 0% BYO)
+              Quick Upwork Fee Breakdown Table (10% Illustrative vs 5% Direct vs 0% Plus)
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-50/70 text-stone-700">
                     <th className="py-2 px-2.5 font-semibold">Gross Billed</th>
-                    <th className="py-2 px-2.5 font-semibold">Standard Fee (10%)</th>
-                    <th className="py-2 px-2.5 font-semibold">You Keep (10%)</th>
-                    <th className="py-2 px-2.5 font-semibold">Direct Contract (0%)</th>
+                    <th className="py-2 px-2.5 font-semibold">10% Example (Net)</th>
+                    <th className="py-2 px-2.5 font-semibold">Direct Contract (5%)</th>
+                    <th className="py-2 px-2.5 font-semibold">Freelancer Plus Direct (0%)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100 text-stone-600">
                   {[
-                    ["$50", "−$5.00", "$45.00", "$50.00"],
-                    ["$100", "−$10.00", "$90.00", "$100.00"],
-                    ["$250", "−$25.00", "$225.00", "$250.00"],
-                    ["$500", "−$50.00", "$450.00", "$500.00"],
-                    ["$1,000", "−$100.00", "$900.00", "$1,000.00"],
-                    ["$2,500", "−$250.00", "$2,250.00", "$2,500.00"],
-                    ["$5,000", "−$500.00", "$4,500.00", "$5,000.00"],
-                  ].map(([gross, fee, keep, direct], i) => (
+                    ["$50", "$45.00 (−$5.00)", "$47.50 (−$2.50)", "$50.00"],
+                    ["$100", "$90.00 (−$10.00)", "$95.00 (−$5.00)", "$100.00"],
+                    ["$250", "$225.00 (−$25.00)", "$237.50 (−$12.50)", "$250.00"],
+                    ["$500", "$450.00 (−$50.00)", "$475.00 (−$25.00)", "$500.00"],
+                    ["$1,000", "$900.00 (−$100.00)", "$950.00 (−$50.00)", "$1,000.00"],
+                    ["$2,500", "$2,250.00 (−$250.00)", "$2,375.00 (−$125.00)", "$2,500.00"],
+                    ["$5,000", "$4,500.00 (−$500.00)", "$4,750.00 (−$250.00)", "$5,000.00"],
+                  ].map(([gross, example, direct5, direct0], i) => (
                     <tr key={i} className="hover:bg-stone-50/50">
                       <td className="py-2 px-2.5 font-medium text-stone-900">{gross}</td>
-                      <td className="py-2 px-2.5 text-rose-600 font-medium">{fee}</td>
-                      <td className="py-2 px-2.5 text-emerald-700 font-bold">{keep}</td>
-                      <td className="py-2 px-2.5 text-stone-800">{direct}</td>
+                      <td className="py-2 px-2.5 text-stone-700 font-medium">{example}</td>
+                      <td className="py-2 px-2.5 text-emerald-700 font-bold">{direct5}</td>
+                      <td className="py-2 px-2.5 text-emerald-800 font-bold">{direct0}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -164,7 +172,7 @@ export default function UpworkPage() {
                   Want to learn how to reduce your Upwork fees?
                 </p>
                 <p className="mt-0.5 text-xs text-emerald-800">
-                  Read our full guide on Direct Contracts (0% fee), bonus fees, and how Upwork fees are calculated in 2026.
+                  Read our full guide on Direct Contracts (5% standard, 0% with Freelancer Plus), bonus fees, and how Upwork fees are calculated in 2026.
                 </p>
               </div>
               <Link

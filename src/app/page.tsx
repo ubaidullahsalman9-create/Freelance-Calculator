@@ -9,29 +9,29 @@ export const metadata: Metadata = buildPageMetadata("/");
 const PLATFORM_TOOLS = [
   {
     href: "/payout-planner",
-    badge: "New",
+    badge: "Flagship Tool",
     badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
-    fee: "Fees → Payout",
+    fee: "End-to-End Payout",
     title: "Freelance Payout Planner",
-    subtitle: "Combine platform fees, withdrawal costs, and your exchange rate in one take-home estimate.",
+    subtitle: "Our flagship planner: combine platform fees, withdrawal costs, exchange rates, and optional tax withholding in one estimate.",
     features: [
-      "Upwork and Fiverr payout estimates",
-      "Save scenarios locally or share an input link",
-      "Download a CSV breakdown",
+      "Upwork & Fiverr end-to-end net take-home",
+      "Save scenarios locally or share via private URL hash",
+      "Download a CSV payout breakdown",
     ],
-    cta: "Plan Your Payout",
+    cta: "Open Flagship Payout Planner",
     id: "tool-card-payout-planner",
   },
   {
     href: "/upwork-fee-calculator",
     badge: "Upwork",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    fee: "0% to 15% sliding",
+    fee: "0%–15% • 5% Direct",
     title: "Upwork Fee Calculator",
-    subtitle: "Calculate your exact take-home pay on fixed-price or hourly Upwork contracts.",
+    subtitle: "Calculate your exact take-home pay on Upwork marketplace contracts (0%–15%) and Direct Contracts (5% standard, 0% Freelancer Plus).",
     features: [
-      "Per-contract fee (standard 10% or BYO 0%)",
-      "Bonus & additional payment support",
+      "Marketplace (0%–15%) & Direct Contracts (5% / 0%)",
+      "Bonus & target-net reverse pricing mode",
       "Converts USD to your local bank currency",
     ],
     cta: "Calculate Upwork Payout",
@@ -123,7 +123,7 @@ const FEATURED_GUIDES = [
     badge: "Upwork Guide",
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     title: "How Much Does Upwork Take? Complete Fee Guide (2026)",
-    desc: "A detailed breakdown of Upwork's 0%–15% service fee, Direct Contracts (0%), bonuses, and worked payout examples.",
+    desc: "A detailed breakdown of Upwork's 0%–15% marketplace fee, 5% Direct Contracts (0% with Freelancer Plus), bonuses, and payout examples.",
     readTime: "7 min read",
   },
   {
@@ -190,8 +190,24 @@ export default function HomePage() {
           Know your real freelance earnings.
         </h1>
         <p className="mt-2.5 max-w-2xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes. <Link href="/guides" className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors">Browse all guides</Link> to learn the complete breakdown for each platform.
+          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes.
         </p>
+
+        <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <Link
+            href="/payout-planner"
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 transition-colors"
+          >
+            <span>Open Flagship Payout Planner</span>
+            <span>→</span>
+          </Link>
+          <Link
+            href="/guides"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 hover:bg-stone-50 transition-colors"
+          >
+            Browse Fee &amp; Tax Guides
+          </Link>
+        </div>
 
         {/* Feature Badges */}
         <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs text-stone-700 font-medium">

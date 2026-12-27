@@ -2,11 +2,10 @@
  * Upwork platform fee calculation.
  *
  * Current Official Upwork Help Documentation:
- *   - Freelancer service fees range from 0% to 15% per contract.
+ *   - Marketplace freelancer service fees range from 0% to 15% per contract (10% is used here as an illustrative example).
  *   - The exact rate is displayed when submitting a proposal or offer, and locks when the contract begins.
- *   - Standard contracts are commonly 10%.
- *   - Direct Contracts & BYO (Bring Your Own) clients are 0%.
- *   - Certain enterprise / specialized contracts can range up to 15%.
+ *   - Standard Direct Contracts (Freelancer Basic) charge a 5% freelancer service fee.
+ *   - Active Freelancer Plus subscribers pay a 0% freelancer service fee on Direct Contracts.
  *   - The legacy 20% -> 10% -> 5% lifetime billing structure is NO LONGER the active universal model.
  *
  * Sources:

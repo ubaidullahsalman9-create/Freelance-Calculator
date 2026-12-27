@@ -206,21 +206,21 @@ export default function FiverrFeesGuide() {
                     <td className="px-3 py-2.5 font-bold text-stone-900">$800</td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-medium">Upwork (10% contract)</td>
-                    <td className="px-3 py-2.5 text-amber-600">10%</td>
+                    <td className="px-3 py-2.5 font-medium">Upwork Marketplace (10% example)</td>
+                    <td className="px-3 py-2.5 text-amber-600">10% (0%–15% range)</td>
                     <td className="px-3 py-2.5 font-bold text-stone-900">$900</td>
                   </tr>
                   <tr>
                     <td className="px-3 py-2.5 font-medium">Upwork Direct Contract</td>
-                    <td className="px-3 py-2.5 text-emerald-600">0%</td>
-                    <td className="px-3 py-2.5 font-bold text-stone-900">$1,000</td>
+                    <td className="px-3 py-2.5 text-emerald-600">5% (0% Freelancer Plus)</td>
+                    <td className="px-3 py-2.5 font-bold text-stone-900">$950 ($1,000 Plus)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <p className="mt-3">
-            Fiverr&apos;s 20% flat fee is consistently higher than Upwork&apos;s most common contract rate. However, Fiverr&apos;s marketplace model (where buyers come to you) can lead to much higher order volume for gig-based services — which may more than compensate for the higher platform fee.
+            Fiverr&apos;s 20% flat fee is higher than Upwork&apos;s 0%–15% marketplace range and 5% Direct Contract rate (0% with Freelancer Plus). However, Fiverr&apos;s marketplace model (where buyers come to you) can lead to higher order volume for gig-based services — which may more than compensate for the higher platform fee.
           </p>
         </section>
 

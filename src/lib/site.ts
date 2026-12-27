@@ -63,8 +63,8 @@ export const PAGES: readonly SitePage[] = [
     path: "/upwork-fee-calculator",
     title: "Upwork Fee Calculator — Exact Take-Home Pay (2026)",
     description:
-      "Calculate your exact Upwork take-home earnings under 0% to 15% contract fee tiers, standard 10% rates, direct contracts, and net bank conversion payouts.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+      "Calculate your Upwork take-home earnings across 0% to 15% marketplace fees, 5% Direct Contracts, 0% Freelancer Plus Direct Contracts, and bank payouts.",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Upwork Fees",
@@ -140,12 +140,12 @@ export const PAGES: readonly SitePage[] = [
     path: "/guides/upwork-fees-explained",
     title: "How Much Does Upwork Take? 2026 Fee Guide Explained",
     description:
-      "A complete breakdown of Upwork's 0% to 15% contract fee schedule, how fees are calculated, zero-fee direct contract rules, and tips to protect take-home pay.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+      "Complete breakdown of Upwork's 0% to 15% marketplace fee schedule, 5% Direct Contracts (0% with Freelancer Plus), and practical tips to protect take-home pay.",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "guide",
     navLabel: "Upwork Fee Guide",
-    shortDesc: "Understand Upwork's 0%–15% contract fees, tiers, and net earnings.",
+    shortDesc: "Understand Upwork's 0%–15% marketplace fees and 5% Direct Contracts.",
   },
   {
     path: "/guides/fiverr-fees-explained",

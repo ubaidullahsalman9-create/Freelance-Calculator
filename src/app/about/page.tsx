@@ -97,9 +97,15 @@ export default function AboutPage() {
             </div>
             <div>
               <h2 className="text-base font-bold text-stone-900">Author &amp; Maintainer</h2>
-              <p className="text-xs font-semibold text-emerald-800 mt-0.5">Ubaidullah Salman</p>
+              <p className="text-xs font-semibold text-emerald-800 mt-0.5">Ubaidullah Salman — Software Engineer &amp; Independent Contractor</p>
               <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                FreelanceCalc is created and maintained by Ubaidullah Salman, a full-stack engineer and independent contractor who built these tools to solve real-world billing and payout math for global remote workers. All calculation logic is audited monthly against official platform documentation and tax authority schedules.
+                FreelanceCalc is built and maintained by Ubaidullah Salman to help remote contractors estimate real take-home pay across platform fees, bank FX spreads, and export withholding rules without uploading financial data to any server.
+              </p>
+              <p className="text-[11px] text-stone-500 mt-2">
+                <strong>Methodology &amp; Verification:</strong> All fee formulas in <code>src/data/rates.ts</code> are cross-checked against{" "}
+                <a href="https://support.upwork.com/hc/en-us/articles/211062538-Freelancer-Service-Fees" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-800">Upwork Help Center</a>,{" "}
+                <a href="https://help.fiverr.com/hc/en-us/articles/360010776317" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-800">Fiverr Help Center</a>, and{" "}
+                <a href="https://www.fbr.gov.pk/withholding-taxes-rate-card/174298/174301" target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-800">FBR Withholding Tax Rate Cards</a>. Last reviewed: December 27, 2026.
               </p>
             </div>
           </div>

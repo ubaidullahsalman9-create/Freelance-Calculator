@@ -70,7 +70,7 @@ export default function UpworkFeesGuide() {
         <section>
           <h2 className="text-xl font-bold text-stone-900 mb-3">The Short Answer</h2>
           <p>
-            Upwork currently charges freelancers a service fee between <strong>0% and 15%</strong> per contract. The most common rate for standard hourly and fixed-price contracts is <strong>10%</strong>. The exact percentage is shown to you when you submit a proposal or receive an offer, and it locks in permanently once the contract starts.
+            Upwork currently charges freelancers a variable marketplace service fee between <strong>0% and 15%</strong> per contract (with <strong>10%</strong> often used as an illustrative example). The exact percentage is shown to you when you submit a proposal or receive an offer, and it locks in once the contract starts. Separately, <strong>Direct Contracts</strong> (for bringing your own off-platform clients) charge a <strong>5%</strong> service fee on the standard Freelancer Basic plan, or <strong>0%</strong> if you hold an active <strong>Freelancer Plus</strong> subscription.
           </p>
           <p className="mt-3">
             This is different from Upwork&apos;s old model, where the platform used a sliding scale based on your lifetime earnings with each individual client. That legacy system (20% up to $500, then 10% up to $10,000, then 5% above that) is no longer the universal standard. The current per-contract model is simpler and more transparent.
@@ -90,19 +90,19 @@ export default function UpworkFeesGuide() {
               </thead>
               <tbody className="divide-y divide-stone-100">
                 <tr className="hover:bg-white/60">
-                  <td className="px-3 py-2.5 font-medium text-stone-800">Direct Contracts (BYO Client)</td>
+                  <td className="px-3 py-2.5 font-medium text-stone-800">Direct Contracts (Freelancer Plus)</td>
                   <td className="px-3 py-2.5 text-emerald-700 font-bold">0%</td>
                   <td className="px-3 py-2.5">100% of billed amount</td>
                 </tr>
                 <tr className="hover:bg-white/60">
-                  <td className="px-3 py-2.5 font-medium text-stone-800">Standard Hourly & Fixed-Price</td>
-                  <td className="px-3 py-2.5 font-bold text-stone-900">10% (most common)</td>
-                  <td className="px-3 py-2.5">90% of billed amount</td>
+                  <td className="px-3 py-2.5 font-medium text-stone-800">Direct Contracts (Standard / Basic Plan)</td>
+                  <td className="px-3 py-2.5 text-emerald-700 font-bold">5%</td>
+                  <td className="px-3 py-2.5">95% of billed amount</td>
                 </tr>
                 <tr className="hover:bg-white/60">
-                  <td className="px-3 py-2.5 font-medium text-stone-800">Certain Enterprise / Specialized Contracts</td>
-                  <td className="px-3 py-2.5 text-rose-700 font-bold">Up to 15%</td>
-                  <td className="px-3 py-2.5">85% of billed amount</td>
+                  <td className="px-3 py-2.5 font-medium text-stone-800">Marketplace Hourly &amp; Fixed-Price</td>
+                  <td className="px-3 py-2.5 font-bold text-stone-900">0%–15% (10% illustrative)</td>
+                  <td className="px-3 py-2.5">85%–100% of billed amount</td>
                 </tr>
               </tbody>
             </table>
@@ -141,11 +141,11 @@ export default function UpworkFeesGuide() {
           </div>
 
           <div className="mt-3 rounded-xl border border-stone-200 bg-white p-4 text-xs">
-            <p className="font-semibold text-stone-900 mb-2">Example 2 — Direct Contract (BYO) at 0%</p>
+            <p className="font-semibold text-stone-900 mb-2">Example 2 — Direct Contract (5% Standard vs 0% Freelancer Plus)</p>
             <ul className="space-y-1 text-stone-600">
               <li>Client invoice: <strong>$1,200</strong></li>
-              <li>Upwork service fee (0%): <strong>−$0</strong></li>
-              <li>Your earnings credited: <strong>$1,200</strong></li>
+              <li>Standard Direct Contract fee (5%): <strong>−$60</strong> → Net: <strong>$1,140</strong></li>
+              <li>With active Freelancer Plus (0%): <strong>−$0</strong> → Net: <strong>$1,200</strong></li>
             </ul>
           </div>
 
@@ -177,7 +177,7 @@ export default function UpworkFeesGuide() {
           <p>There are two primary strategies to legally reduce the fee you pay Upwork:</p>
           <ol className="mt-3 space-y-3 list-decimal list-inside text-stone-700">
             <li>
-              <strong>Use Direct Contracts (Bring Your Own Client):</strong> If you already know a client or have been working with someone outside Upwork, you can invite them to pay you through an Upwork Direct Contract at a 0% service fee. This is by far the most effective way to keep your full invoice amount.
+              <strong>Use Direct Contracts (Bring Your Own Client):</strong> If you already know a client or have been working with someone outside Upwork, you can invite them to pay you through an Upwork Direct Contract at a <strong>5%</strong> service fee (or <strong>0%</strong> if you subscribe to Freelancer Plus), which is typically lower than standard marketplace contracts.
             </li>
             <li>
               <strong>Negotiate your rate at proposal stage:</strong> The fee is set at the time a proposal is reviewed. Certain clients — particularly Upwork Enterprise clients — may have different fee arrangements. Always read the fee disclosure shown on your proposal confirmation screen.
