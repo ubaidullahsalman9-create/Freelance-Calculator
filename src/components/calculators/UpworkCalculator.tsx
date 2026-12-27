@@ -15,9 +15,10 @@ import InputField from "@/components/ui/InputField";
 import ResultCard from "@/components/ui/ResultCard";
 
 const COMMON_PRESETS = [
-  { value: 10, label: "10% Standard", note: "Most fixed & hourly contracts" },
-  { value: 0, label: "0% Direct Contract", note: "Direct Contracts & BYO clients" },
-  { value: 15, label: "15% Maximum", note: "Special contract terms" },
+  { value: 10, label: "10% Marketplace (Example)", note: "Illustrative rate (0%–15% range)" },
+  { value: 5, label: "5% Direct Contract", note: "Standard Direct Contract (BYO client)" },
+  { value: 0, label: "0% Freelancer Plus", note: "Direct Contracts with Freelancer Plus" },
+  { value: 15, label: "15% Max Marketplace", note: "Upper marketplace contract tier" },
 ];
 
 const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
@@ -236,7 +237,7 @@ export default function UpworkCalculator() {
             </div>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-stone-500">
-            Current Upwork policy locks the exact fee (0%–15%) per contract at the time of proposal or offer.
+            Marketplace contracts range from 0%–15% (10% is illustrative). Standard Direct Contracts charge 5% (0% for active Freelancer Plus members).
           </p>
         </div>
 

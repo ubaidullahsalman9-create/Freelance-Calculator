@@ -190,7 +190,9 @@ export default function PayoutPlanner() {
         setError("Saved scenarios could not be loaded from this browser.");
       }
 
-      const sharedScenario = new URLSearchParams(window.location.search).get("scenario");
+      const hashMatch = window.location.hash.match(/scenario=([^&]+)/);
+      const queryScenario = new URLSearchParams(window.location.search).get("scenario");
+      const sharedScenario = hashMatch ? decodeURIComponent(hashMatch[1]) : queryScenario;
       if (sharedScenario) {
         try {
           const sharedForm: unknown = JSON.parse(window.atob(sharedScenario));
@@ -199,6 +201,10 @@ export default function PayoutPlanner() {
           }
           setForm(sharedForm);
           setMessage("Shared scenario loaded. Review the inputs before using the estimate.");
+          if (queryScenario) {
+            const cleanUrl = `${window.location.pathname}#scenario=${encodeURIComponent(queryScenario)}`;
+            window.history.replaceState(null, "", cleanUrl);
+          }
         } catch {
           setError("This share link contains an invalid or unsupported payout scenario.");
         }
@@ -279,16 +285,15 @@ export default function PayoutPlanner() {
   }
 
   async function shareScenario() {
-    const url = new URL(window.location.href);
-    url.searchParams.set("scenario", window.btoa(JSON.stringify(form)));
-    const nextShareUrl = url.toString();
+    const encoded = encodeURIComponent(window.btoa(JSON.stringify(form)));
+    const nextShareUrl = `${window.location.origin}${window.location.pathname}#scenario=${encoded}`;
     setShareUrl(nextShareUrl);
     try {
       await navigator.clipboard.writeText(nextShareUrl);
-      setMessage("Share link copied. It contains the scenario inputs shown above.");
+      setMessage("Share link copied. Inputs are encoded in the URL hash (#scenario=...) and never sent to our servers.");
       setError("");
     } catch {
-      setMessage("Copy the share link below. The link contains your scenario inputs.");
+      setMessage("Copy the share link below. Inputs are encoded in the URL hash (#scenario=...) and never sent to our servers.");
     }
   }
 
@@ -396,7 +401,7 @@ export default function PayoutPlanner() {
               onChange={(event) =>
                 updateForm("upworkFeePercent", event.target.value)
               }
-              helpText="Use the rate displayed for this specific contract (0%–15%)."
+              helpText="Use the rate on your contract (0%–15% marketplace, 5% standard Direct Contract, or 0% with Freelancer Plus)."
             />
           ) : (
             <div>

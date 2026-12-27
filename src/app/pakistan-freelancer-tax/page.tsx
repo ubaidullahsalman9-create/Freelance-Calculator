@@ -32,15 +32,15 @@ const RATE_CARD = [
   },
   {
     category: "Export of any Services (IT or Other)",
-    eligibility: "Inactive Taxpayer / Non-Filer",
-    rate: "2.00%",
-    nature: "Adjustable Tax (Tenth Schedule 100% surcharge)",
+    eligibility: "Inactive Taxpayer / Non-Filer (Requires Professional Review)",
+    rate: "2.00%*",
+    nature: "Indicative Tenth Schedule surcharge — verify with tax advisor",
   },
   {
     category: "Domestic Services (Local Pakistani clients)",
-    eligibility: "Active / Non-Filer",
-    rate: "10% / 20%",
-    nature: "Adjustable Withholding + Annual Slabs (Sec 153)",
+    eligibility: "Active / Non-Filer (Requires Professional Review)",
+    rate: "10% / 20%*",
+    nature: "Indicative Sec 153 withholding + annual slabs — verify with tax advisor",
   },
 ];
 
@@ -150,6 +150,15 @@ export default function PakistanTaxPage() {
             </p>
           </div>
 
+          <div className="rounded-md border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
+            <p className="font-semibold">
+              *Notice on Non-Filer &amp; Domestic Rates (Professional Review Recommended):
+            </p>
+            <p className="mt-1 text-amber-900 leading-relaxed">
+              The <strong>0.25%</strong> (PSEB-registered IT/ITES export, extended through Tax Year 2029) and <strong>1.00%</strong> (non-PSEB / other export services) rates under Section 154A are directly verified against FBR schedules. However, <strong>2.00% non-filer Tenth Schedule surcharges</strong> and <strong>10%/20% domestic Section 153 withholding</strong> depend on payer classification, ATL timing, and bank purpose codes—always confirm those scenarios with a qualified Chartered Accountant or tax advisor.
+            </p>
+          </div>
+
           <p className="text-xs text-stone-500">
             Official government source:{" "}
             <a
@@ -158,9 +167,9 @@ export default function PakistanTaxPage() {
               rel="noopener noreferrer"
               className="text-stone-800 underline underline-offset-2 hover:text-[#385842]"
             >
-              FBR Withholding Tax Rate Cards (Tax Year 2027)
+              FBR Withholding Tax Rate Cards (Section 154A)
             </a>
-            . Always consult an authorized chartered accountant (ICAP) or tax consultant for your annual tax declarations.
+            . Last verified: December 27, 2026. Always consult a qualified Chartered Accountant (ICAP) or tax consultant for annual filings.
           </p>
         </div>
       </section>

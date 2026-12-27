@@ -27,7 +27,14 @@ describe("calculateUpworkFee", () => {
     expect(result.feePercentage).toBe(10);
   });
 
-  it("calculates 0% fee (Direct Contracts / BYO)", () => {
+  it("calculates 5% standard Direct Contract fee correctly", () => {
+    const result = calculateUpworkFee(1200, 5);
+    expect(result.feeAmount).toBeCloseTo(60);
+    expect(result.netAmount).toBeCloseTo(1140);
+    expect(result.feePercentage).toBe(5);
+  });
+
+  it("calculates 0% fee for Direct Contracts with Freelancer Plus", () => {
     const result = calculateUpworkFee(500, 0);
     expect(result.feeAmount).toBe(0);
     expect(result.netAmount).toBe(500);

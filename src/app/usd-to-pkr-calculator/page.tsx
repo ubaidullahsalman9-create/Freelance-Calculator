@@ -86,6 +86,16 @@ export default function UsdPkrPage() {
             When international clients pay you in USD through Upwork, Fiverr, or direct bank transfer, the amount you actually receive in your local bank account depends on your provider&apos;s telegraphic transfer (TT) buying rate and forex spreads.
           </p>
 
+          <div className="rounded-md border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-stone-700">
+            <p className="font-semibold text-stone-900">Why this calculator uses a manual exchange rate:</p>
+            <p className="mt-1 leading-relaxed">
+              Live mid-market rates (such as Google&apos;s reference rate) exclude the <strong>2%–5% conversion spread</strong> charged by Payoneer, Wise, PayPal, and local commercial banks. Default rates shown here are illustrative starting points—enter the exact settlement rate quoted by your receiving bank or wallet so your local-currency projection matches what actually lands in your account. For end-to-end fee + FX + tax planning, use the{" "}
+              <Link href="/payout-planner" className="font-semibold text-emerald-800 underline underline-offset-2">
+                Freelance Payout Planner
+              </Link>.
+            </p>
+          </div>
+
           <div className="rounded-md border border-stone-200 bg-stone-50/70 p-3.5 text-xs text-stone-700">
             <p className="font-medium text-stone-900">Supported global freelance currencies:</p>
             <ul className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3 text-stone-600">

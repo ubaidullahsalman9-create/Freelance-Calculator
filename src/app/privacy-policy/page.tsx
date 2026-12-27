@@ -51,14 +51,14 @@ export default function PrivacyPolicyPage() {
             FreelanceCalc uses &quot;cookies&quot; to store information including visitors&apos; preferences and the pages on the website that the visitor accessed or visited.
           </p>
           <p className="mt-2">
-            For the <strong>Invoice Generator</strong> tool, we use your browser&apos;s <strong>Local Storage</strong> to save your invoice drafts. This allows you to close the browser and return to your work later. This data is stored entirely on your device and is never transmitted to our servers. You can clear this data at any time by clicking the &quot;Clear Invoice&quot; button within the tool or by clearing your browser&apos;s site data.
+            For the <strong>Invoice Generator</strong> and <strong>Time Card Calculator</strong>, we use your browser&apos;s <strong>Local Storage</strong> to save drafts on your device. For the <strong>Payout Planner</strong>, optional share links encode your scenario inputs in the URL hash fragment (<code>#scenario=...</code>), which browsers do not transmit to web servers or CDN access logs. Anyone you share that link with can view those encoded inputs.
           </p>
         </section>
 
         <section>
           <h2 className="text-base font-bold text-stone-900 mb-2">3. Google Analytics (gtag.js)</h2>
           <p>
-            We use Google Analytics to understand how visitors interact with our calculators. Google Analytics uses cookies to collect aggregated, non-personally identifiable traffic information. You can review how Google uses data when you use partner sites at:{" "}
+            We use Google Analytics to understand aggregate page visits across our calculators. Our analytics configuration strips URL query parameters and hash fragments from <code>page_location</code> so that calculator inputs or shared scenario links are not transmitted to Google Analytics. You can review how Google uses data when you use partner sites at:{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"

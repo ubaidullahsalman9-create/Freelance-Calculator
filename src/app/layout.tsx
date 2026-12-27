@@ -113,7 +113,10 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
-            gtag('config', 'G-0L07XBD601');
+            gtag('config', 'G-0L07XBD601', {
+              page_location: window.location.origin + window.location.pathname,
+              page_path: window.location.pathname
+            });
           `}
         </Script>
       </head>
