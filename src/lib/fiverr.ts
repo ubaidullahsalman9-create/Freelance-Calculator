@@ -6,7 +6,8 @@
  *   - The seller receives 80% of the total purchase amount.
  *   - The 20% commission applies to the base order, order extras, and tips.
  *   - This seller fee is separate from the buyer service fees charged at checkout.
- *   - Withdrawal methods may incur flat transfer fees.
+ *   - Withdrawal fees vary by method (PayPal $0, Local Bank Transfer $1,
+ *     USD Bank Wire $3, Payoneer Account $3, Legacy Fiverr Revenue Card $1/$3).
  *
  * Sources:
  *   - https://help.fiverr.com/hc/en-us/articles/360010776317 (service fee)
@@ -14,9 +15,10 @@
  */
 
 export type FiverrWithdrawalMethod =
-  | "payoneer"
   | "paypal"
+  | "bank_transfer_local"
   | "bank_transfer"
+  | "payoneer"
   | "fiverr_revenue_card";
 
 export interface FiverrWithdrawalOption {
@@ -29,25 +31,30 @@ export const FIVERR_WITHDRAWAL_OPTIONS: Record<
   FiverrWithdrawalMethod,
   FiverrWithdrawalOption
 > = {
-  payoneer: {
-    label: "Payoneer",
-    fee: 0,
-    feeNote: "No Fiverr fee (Payoneer may charge separately)",
-  },
   paypal: {
-    label: "PayPal",
+    label: "PayPal ($0)",
     fee: 0,
-    feeNote: "No Fiverr fee (PayPal may charge separately)",
+    feeNote: "No Fiverr withdrawal fee ($1 min; PayPal may charge FX/receiving fees)",
+  },
+  bank_transfer_local: {
+    label: "Bank Transfer — Local Currency ($1)",
+    fee: 1,
+    feeNote: "$1 Fiverr fee via Payoneer ($20 min; Payoneer FX spread applies)",
   },
   bank_transfer: {
-    label: "Bank Transfer (Wire)",
+    label: "Bank Transfer — USD Wire ($3)",
     fee: 3,
-    feeNote: "$3 flat fee per withdrawal from Fiverr",
+    feeNote: "$3 Fiverr fee for USD wire transfers where supported ($20 min)",
+  },
+  payoneer: {
+    label: "Payoneer Account ($3)",
+    fee: 3,
+    feeNote: "$3 Fiverr fee to transfer into your Payoneer USD balance ($10 min)",
   },
   fiverr_revenue_card: {
-    label: "Fiverr Revenue Card",
+    label: "Fiverr Revenue Card — Legacy ($1)",
     fee: 1,
-    feeNote: "$1 flat fee per withdrawal from Fiverr",
+    feeNote: "$1 standard / $3 immediate (legacy cardholders only; new cards discontinued)",
   },
 };
 
@@ -74,7 +81,7 @@ export interface FiverrResult {
  */
 export function calculateFiverrFee(
   orderAmount: number,
-  withdrawalMethod: FiverrWithdrawalMethod = "payoneer",
+  withdrawalMethod: FiverrWithdrawalMethod = "paypal",
   extrasAmount: number = 0,
   tipAmount: number = 0,
   exchangeRate?: number,

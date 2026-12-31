@@ -33,6 +33,9 @@ export default function UpworkCalculator() {
   const [showBonus, setShowBonus] = useState(false);
   const [bonusStr, setBonusStr] = useState("");
 
+  const [showHours, setShowHours] = useState(false);
+  const [hoursStr, setHoursStr] = useState("");
+
   const [showCurrency, setShowCurrency] = useState(false);
   const [targetCurrency, setTargetCurrency] = useState<TargetCurrencyCode>("PKR");
   const [exchangeRateStr, setExchangeRateStr] = useState("278.50");
@@ -43,6 +46,7 @@ export default function UpworkCalculator() {
   const isValidAmount = amount !== "" && !isNaN(parsedAmount) && parsedAmount >= 0;
 
   const parsedBonus = showBonus ? parseFloat(bonusStr) || 0 : 0;
+  const parsedHours = showHours ? parseFloat(hoursStr) || 0 : 0;
   const parsedExchangeRate = showCurrency ? parseFloat(exchangeRateStr) || 0 : undefined;
 
   const effectiveFee = isCustomFee ? Math.min(15, Math.max(0, parseFloat(customFeeStr) || 0)) : feeRate;
@@ -270,6 +274,35 @@ export default function UpworkCalculator() {
           )}
         </div>
 
+        {/* Optional Hours Spent for Effective Hourly Rate */}
+        <div className="border-t border-stone-100 pt-4">
+          <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
+            <input
+              type="checkbox"
+              checked={showHours}
+              onChange={(e) => setShowHours(e.target.checked)}
+              className="rounded accent-[#44684f]"
+            />
+            <span>Calculate effective hourly rate (optional)</span>
+          </label>
+          {showHours && (
+            <div className="mt-3">
+              <InputField
+                id="upwork-hours"
+                label="Estimated hours spent"
+                type="number"
+                min="0.1"
+                step="0.5"
+                placeholder="10"
+                suffix="hrs"
+                value={hoursStr}
+                onChange={(e) => setHoursStr(e.target.value)}
+                helpText="Computes net USD/hr after Upwork's contract service fee"
+              />
+            </div>
+          )}
+        </div>
+
         {/* Optional Multi-Currency conversion */}
         <div className="border-t border-stone-100 pt-4">
           <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
@@ -365,6 +398,14 @@ export default function UpworkCalculator() {
                       value: formatTargetCurrency(result.netConverted, targetCurrency),
                       variant: "highlight" as const,
                       isFinal: true,
+                    },
+                  ]
+                : []),
+              ...(parsedHours > 0
+                ? [
+                    {
+                      label: `Effective hourly rate (${parsedHours} hrs)`,
+                      value: `${formatUSD(result.netAmount / parsedHours)} / hr`,
                     },
                   ]
                 : []),

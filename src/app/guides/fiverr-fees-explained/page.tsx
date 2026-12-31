@@ -242,7 +242,7 @@ export default function FiverrFeesGuide() {
               },
               {
                 q: "Does Fiverr charge withdrawal fees?",
-                a: "Fiverr may charge withdrawal fees depending on your payment method. PayPal withdrawals are generally free, while bank transfers and other methods may have flat fees or minimum withdrawal amounts. These are separate from the 20% service fee.",
+                a: "Yes, depending on the payout method: PayPal has $0 Fiverr withdrawal fee (though PayPal may apply currency conversion/cross-border fees); Local Currency Bank Transfer via Payoneer is $1; USD Bank Wire / Direct Bank Transfer is $3; transferring to a standalone Payoneer Account is $3; and the legacy Fiverr Revenue Card (discontinued for new signups) is $1 standard or $3 immediate. These are separate from the 20% seller commission.",
               },
             ].map((item, i) => (
               <div key={i} className="rounded-lg border border-stone-200 bg-white p-4">

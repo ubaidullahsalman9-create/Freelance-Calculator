@@ -41,6 +41,28 @@ describe("calculatePayoutPlan", () => {
     expect(result.finalPayoutLocal).toBeCloseTo(48318.9);
   });
 
+  it("deducts $1 for local currency bank transfer and $3 for Payoneer account on Fiverr", () => {
+    const localBank = calculatePayoutPlan({
+      platform: "fiverr",
+      grossAmountUSD: 100,
+      fiverrWithdrawalMethod: "bank_transfer_local",
+      targetCurrency: "PKR",
+      exchangeRate: 280,
+    });
+    expect(localBank.platformWithdrawalFeeUSD).toBe(1);
+    expect(localBank.netUSD).toBe(79);
+
+    const payoneerAcct = calculatePayoutPlan({
+      platform: "fiverr",
+      grossAmountUSD: 100,
+      fiverrWithdrawalMethod: "payoneer",
+      targetCurrency: "PKR",
+      exchangeRate: 280,
+    });
+    expect(payoneerAcct.platformWithdrawalFeeUSD).toBe(3);
+    expect(payoneerAcct.netUSD).toBe(77);
+  });
+
   it("does not apply Pakistan tax when a non-PKR currency is selected", () => {
     const result = calculatePayoutPlan({
       platform: "upwork",
