@@ -33,15 +33,15 @@ describe("calculatePayoutPlan", () => {
     });
 
     expect(result.platformFeeUSD).toBe(44);
-    expect(result.platformWithdrawalFeeUSD).toBe(3);
-    expect(result.netUSD).toBe(173);
-    expect(result.beforeTaxLocal).toBe(48440);
+    expect(result.platformWithdrawalFeeUSD).toBe(1);
+    expect(result.netUSD).toBe(175);
+    expect(result.beforeTaxLocal).toBe(49000);
     expect(result.withholdingPercent).toBe(0.25);
-    expect(result.withholdingLocal).toBeCloseTo(121.1);
-    expect(result.finalPayoutLocal).toBeCloseTo(48318.9);
+    expect(result.withholdingLocal).toBeCloseTo(122.5);
+    expect(result.finalPayoutLocal).toBeCloseTo(48877.5);
   });
 
-  it("deducts $1 for local currency bank transfer and $3 for Payoneer account on Fiverr", () => {
+  it("deducts $3 for local currency bank transfer and $3 for Payoneer account on Fiverr", () => {
     const localBank = calculatePayoutPlan({
       platform: "fiverr",
       grossAmountUSD: 100,
@@ -49,8 +49,8 @@ describe("calculatePayoutPlan", () => {
       targetCurrency: "PKR",
       exchangeRate: 280,
     });
-    expect(localBank.platformWithdrawalFeeUSD).toBe(1);
-    expect(localBank.netUSD).toBe(79);
+    expect(localBank.platformWithdrawalFeeUSD).toBe(3);
+    expect(localBank.netUSD).toBe(77);
 
     const payoneerAcct = calculatePayoutPlan({
       platform: "fiverr",

@@ -24,22 +24,28 @@ describe("calculateFiverrFee", () => {
     expect(result.netAmount).toBeCloseTo(77); // 80 - 3
   });
 
-  it("deducts local currency bank transfer withdrawal fee ($1)", () => {
+  it("deducts local currency bank transfer withdrawal fee ($3)", () => {
     const result = calculateFiverrFee(100, "bank_transfer_local");
-    expect(result.withdrawalFee).toBe(1);
-    expect(result.netAmount).toBeCloseTo(79); // 80 - 1
+    expect(result.withdrawalFee).toBe(3);
+    expect(result.netAmount).toBeCloseTo(77); // 80 - 3
   });
 
-  it("deducts USD wire bank transfer withdrawal fee ($3)", () => {
+  it("deducts USD wire bank transfer withdrawal fee ($1)", () => {
     const result = calculateFiverrFee(100, "bank_transfer");
-    expect(result.netAmount).toBeCloseTo(77); // 80 - 3
-    expect(result.withdrawalFee).toBe(3);
+    expect(result.netAmount).toBeCloseTo(79); // 80 - 1
+    expect(result.withdrawalFee).toBe(1);
   });
 
   it("deducts legacy revenue card withdrawal fee ($1)", () => {
     const result = calculateFiverrFee(100, "fiverr_revenue_card");
     expect(result.netAmount).toBeCloseTo(79); // 80 - 1
     expect(result.withdrawalFee).toBe(1);
+  });
+
+  it("supports custom withdrawal fee override", () => {
+    const result = calculateFiverrFee(100, "bank_transfer_local", 0, 0, undefined, "PKR", 5.5);
+    expect(result.withdrawalFee).toBe(5.5);
+    expect(result.netAmount).toBeCloseTo(74.5); // 80 - 5.5
   });
 
   it("calculates optional USD to PKR conversion", () => {
@@ -53,9 +59,10 @@ describe("calculateFiverrFee", () => {
     expect(result.netAmount).toBe(0);
   });
 
-  it("throws on negative amounts", () => {
+  it("throws on negative amounts or negative custom withdrawal fee", () => {
     expect(() => calculateFiverrFee(-50, "paypal")).toThrow();
     expect(() => calculateFiverrFee(100, "paypal", -10)).toThrow();
     expect(() => calculateFiverrFee(100, "paypal", 0, -5)).toThrow();
+    expect(() => calculateFiverrFee(100, "paypal", 0, 0, undefined, "PKR", -1)).toThrow();
   });
 });

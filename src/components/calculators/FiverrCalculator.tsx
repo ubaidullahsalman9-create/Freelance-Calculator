@@ -36,6 +36,9 @@ export default function FiverrCalculator() {
   const [showTip, setShowTip] = useState(false);
   const [tipStr, setTipStr] = useState("");
 
+  const [overrideWithdrawal, setOverrideWithdrawal] = useState(false);
+  const [customWithdrawalStr, setCustomWithdrawalStr] = useState("0");
+
   const [showHours, setShowHours] = useState(false);
   const [hoursStr, setHoursStr] = useState("");
 
@@ -53,7 +56,13 @@ export default function FiverrCalculator() {
   const parsedHours = showHours ? parseFloat(hoursStr) || 0 : 0;
   const parsedExchangeRate = showCurrency ? parseFloat(exchangeRateStr) || 0 : undefined;
 
-  const withdrawalFee = FIVERR_WITHDRAWAL_OPTIONS[method]?.fee ?? 0;
+  const parsedCustomFee = overrideWithdrawal
+    ? Math.max(0, parseFloat(customWithdrawalStr) || 0)
+    : undefined;
+  const withdrawalFee =
+    parsedCustomFee !== undefined
+      ? parsedCustomFee
+      : (FIVERR_WITHDRAWAL_OPTIONS[method]?.fee ?? 0);
   const grossForCalc =
     mode === "reverse" && isValidOrder
       ? (parsedOrder + withdrawalFee) / 0.8
@@ -66,7 +75,8 @@ export default function FiverrCalculator() {
         mode === "forward" ? parsedExtras : 0,
         mode === "forward" ? parsedTip : 0,
         parsedExchangeRate,
-        targetCurrency
+        targetCurrency,
+        parsedCustomFee
       )
     : null;
 
@@ -281,6 +291,42 @@ export default function FiverrCalculator() {
               })}
             </div>
           </fieldset>
+
+          <div className="mt-3">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
+              <input
+                type="checkbox"
+                checked={overrideWithdrawal}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setOverrideWithdrawal(checked);
+                  if (checked) {
+                    setCustomWithdrawalStr(
+                      String(FIVERR_WITHDRAWAL_OPTIONS[method]?.fee ?? 0)
+                    );
+                  }
+                }}
+                className="rounded accent-[#44684f]"
+              />
+              <span>Override withdrawal fee (use your actual provider charge)</span>
+            </label>
+            {overrideWithdrawal && (
+              <div className="mt-2.5">
+                <InputField
+                  id="fiverr-custom-withdrawal"
+                  label="Actual withdrawal fee (USD)"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="3"
+                  prefix="$"
+                  value={customWithdrawalStr}
+                  onChange={(e) => setCustomWithdrawalStr(e.target.value)}
+                  helpText="Replaces Fiverr's estimated fee if your bank or provider charges a different amount"
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Optional Hours Spent for Effective Hourly Rate */}
