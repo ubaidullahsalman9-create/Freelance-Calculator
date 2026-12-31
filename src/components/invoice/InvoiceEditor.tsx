@@ -462,13 +462,40 @@ export default function InvoiceEditor({
             type="date"
             required
           />
-          <TextField
-            id="invoice-due-date"
-            label="Due Date (optional)"
-            value={invoice.dueDate}
-            onChange={(v) => setInvoice((prev) => ({ ...prev, dueDate: v }))}
-            type="date"
-          />
+          <div className="flex flex-col gap-1.5">
+            <TextField
+              id="invoice-due-date"
+              label="Due Date (optional)"
+              value={invoice.dueDate}
+              onChange={(v) => setInvoice((prev) => ({ ...prev, dueDate: v }))}
+              type="date"
+            />
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] text-stone-500">Quick terms:</span>
+              {[
+                { label: "Due on Receipt", days: 0 },
+                { label: "Net 7", days: 7 },
+                { label: "Net 15", days: 15 },
+                { label: "Net 30", days: 30 },
+              ].map((term) => (
+                <button
+                  key={term.label}
+                  type="button"
+                  onClick={() => {
+                    const base = invoice.issueDate
+                      ? new Date(`${invoice.issueDate}T00:00:00`)
+                      : new Date();
+                    base.setDate(base.getDate() + term.days);
+                    const nextDue = base.toISOString().slice(0, 10);
+                    setInvoice((prev) => ({ ...prev, dueDate: nextDue }));
+                  }}
+                  className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700 hover:bg-stone-100 hover:border-stone-300 transition-colors cursor-pointer"
+                >
+                  {term.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </SectionCard>
 

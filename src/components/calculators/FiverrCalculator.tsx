@@ -28,13 +28,16 @@ const CURRENCY_LIST = Object.values(GLOBAL_FREELANCE_CURRENCIES);
 export default function FiverrCalculator() {
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [orderAmount, setOrderAmount] = useState("500");
-  const [method, setMethod] = useState<FiverrWithdrawalMethod>("payoneer");
+  const [method, setMethod] = useState<FiverrWithdrawalMethod>("paypal");
 
   const [showExtras, setShowExtras] = useState(false);
   const [extrasStr, setExtrasStr] = useState("");
 
   const [showTip, setShowTip] = useState(false);
   const [tipStr, setTipStr] = useState("");
+
+  const [showHours, setShowHours] = useState(false);
+  const [hoursStr, setHoursStr] = useState("");
 
   const [showCurrency, setShowCurrency] = useState(false);
   const [targetCurrency, setTargetCurrency] = useState<TargetCurrencyCode>("PKR");
@@ -47,6 +50,7 @@ export default function FiverrCalculator() {
 
   const parsedExtras = showExtras ? parseFloat(extrasStr) || 0 : 0;
   const parsedTip = showTip ? parseFloat(tipStr) || 0 : 0;
+  const parsedHours = showHours ? parseFloat(hoursStr) || 0 : 0;
   const parsedExchangeRate = showCurrency ? parseFloat(exchangeRateStr) || 0 : undefined;
 
   const withdrawalFee = FIVERR_WITHDRAWAL_OPTIONS[method]?.fee ?? 0;
@@ -279,6 +283,35 @@ export default function FiverrCalculator() {
           </fieldset>
         </div>
 
+        {/* Optional Hours Spent for Effective Hourly Rate */}
+        <div className="border-t border-stone-100 pt-4">
+          <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
+            <input
+              type="checkbox"
+              checked={showHours}
+              onChange={(e) => setShowHours(e.target.checked)}
+              className="rounded accent-[#44684f]"
+            />
+            <span>Calculate effective hourly rate (optional)</span>
+          </label>
+          {showHours && (
+            <div className="mt-3">
+              <InputField
+                id="fiverr-hours"
+                label="Estimated hours spent"
+                type="number"
+                min="0.1"
+                step="0.5"
+                placeholder="10"
+                suffix="hrs"
+                value={hoursStr}
+                onChange={(e) => setHoursStr(e.target.value)}
+                helpText="Computes net USD/hr after Fiverr's 20% fee & withdrawal charge"
+              />
+            </div>
+          )}
+        </div>
+
         {/* Optional Multi-Currency conversion */}
         <div className="border-t border-stone-100 pt-4">
           <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-stone-700">
@@ -395,6 +428,14 @@ export default function FiverrCalculator() {
                       value: formatTargetCurrency(result.netConverted, targetCurrency),
                       variant: "highlight" as const,
                       isFinal: true,
+                    },
+                  ]
+                : []),
+              ...(parsedHours > 0
+                ? [
+                    {
+                      label: `Effective hourly rate (${parsedHours} hrs)`,
+                      value: `${formatUSD(result.netAmount / parsedHours)} / hr`,
                     },
                   ]
                 : []),

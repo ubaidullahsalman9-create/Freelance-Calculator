@@ -21,7 +21,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Freelance Fee Calculator — Upwork, Fiverr & Payouts",
     description:
       "Free fee calculators for freelancers. Calculate Upwork and Fiverr platform fees, currency conversion, time card hours, invoices, and net bank payouts.",
-    lastUpdated: "2026-12-07T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "home",
     navLabel: "Home",
@@ -31,7 +31,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Free Invoice Generator — Download PDF Invoices",
     description:
       "Generate professional client PDF invoices free in your browser. Add line items, taxes, discounts, and custom payment details with zero sign-up required.",
-    lastUpdated: "2026-11-30T00:00:00Z",
+    lastUpdated: "2026-12-31T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Invoices",
@@ -42,7 +42,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Freelance Payout Planner — Net Income Calculator",
     description:
       "Calculate your net freelance payout from gross contract value through platform fees, withdrawal charges, provider exchange rates, and tax withholding.",
-    lastUpdated: "2026-12-07T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Payout Planner",
@@ -53,7 +53,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Free Time Card Calculator — Work Hours & Timesheets",
     description:
       "Track freelance work sessions, calculate unpaid breaks, and compute overtime hours. Export clean PDF and CSV timesheets for client billing and records.",
-    lastUpdated: "2026-11-30T00:00:00Z",
+    lastUpdated: "2026-12-12T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Time Card",
@@ -64,7 +64,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Upwork Fee Calculator — Exact Take-Home Pay (2026)",
     description:
       "Calculate your Upwork take-home earnings across 0% to 15% marketplace fees, 5% Direct Contracts, 0% Freelancer Plus Direct Contracts, and bank payouts.",
-    lastUpdated: "2026-12-27T00:00:00Z",
+    lastUpdated: "2026-12-31T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Upwork Fees",
@@ -74,8 +74,8 @@ export const PAGES: readonly SitePage[] = [
     path: "/fiverr-fee-calculator",
     title: "Fiverr Fee Calculator — 20% Cut & Net Seller Payout",
     description:
-      "See exactly how much you keep after Fiverr's flat 20% seller fee on gig packages, extras, and tips. Includes Payoneer, PayPal, and bank withdrawal fees.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+      "See what you keep after Fiverr's 20% seller fee on gigs, extras, and tips. Includes PayPal, local bank transfer, USD wire, and Payoneer withdrawal fees.",
+    lastUpdated: "2026-12-31T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Fiverr Fees",
@@ -86,7 +86,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Freelance Currency Converter — USD to PKR & Global",
     description:
       "Convert USD freelance earnings to PKR, INR, PHP, and EUR using your actual provider exchange rate. See daily, weekly, monthly, and annual projections.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Currency Converter",
@@ -97,7 +97,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Pakistan Freelancer Tax Calculator — FBR Section 154A",
     description:
       "Calculate FBR Section 154A withholding tax on foreign IT export remittances: 0.25% PSEB registered rate vs 1.00% non-registered and non-filer penalties.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "tool",
     navLabel: "Pakistan Tax",
@@ -152,7 +152,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Fiverr Fees Explained — 20% Seller Fee Breakdown",
     description:
       "Understand Fiverr's flat 20% seller fee on orders and tips, the 14-day clearance policy, buyer service charges, and pricing strategies for target net earnings.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+    lastUpdated: "2026-12-31T00:00:00Z",
     indexable: true,
     type: "guide",
     navLabel: "Fiverr Fees Explained",
@@ -174,7 +174,7 @@ export const PAGES: readonly SitePage[] = [
     title: "About FreelanceCalc — Mission & Calculation Methods",
     description:
       "Learn about FreelanceCalc, our client-side privacy model, independent calculation methods, and commitment to clear fee estimates for remote contractors.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "company",
     navLabel: "About Us",
@@ -204,7 +204,7 @@ export const PAGES: readonly SitePage[] = [
     title: "Privacy Policy — 100% Client-Side Privacy Guarantee",
     description:
       "Read the FreelanceCalc privacy policy. Learn why your rate inputs and calculations stay in your browser and are never stored on external servers or tracked.",
-    lastUpdated: "2026-11-26T00:00:00Z",
+    lastUpdated: "2026-12-27T00:00:00Z",
     indexable: true,
     type: "legal",
     navLabel: "Privacy Policy",

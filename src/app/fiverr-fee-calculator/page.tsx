@@ -8,6 +8,7 @@ import WebApplicationSchema from "@/components/seo/WebApplicationSchema";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import { AdBanner } from "@/components/ads/AdSlot";
 import { SITE_URL, buildPageMetadata } from "@/lib/site";
+import { WITHDRAWAL_FEES } from "@/data/rates";
 
 export const metadata: Metadata = buildPageMetadata("/fiverr-fee-calculator");
 
@@ -30,7 +31,7 @@ const FIVERR_FAQS = [
   {
     question: "What are the fees for withdrawing earnings from Fiverr?",
     answer:
-      "Fiverr does not charge a fee for withdrawing to Payoneer or PayPal (though Payoneer/PayPal may charge independent transfer or forex fees). Direct Bank Transfer incurs a flat $3 fee per withdrawal, and the Fiverr Revenue Card incurs a $1 fee.",
+      "Fiverr withdrawal fees vary by payout method: PayPal has no Fiverr withdrawal fee ($0, though PayPal may apply FX/receiving fees); Local Currency Bank Transfer via Payoneer charges $1; USD Bank Wire / Direct Bank Transfer charges $3; withdrawing to a standalone Payoneer Account charges $3; and the legacy Fiverr Revenue Card (discontinued for new signups) charges $1 standard or $3 immediate.",
   },
 ];
 
@@ -100,7 +101,7 @@ export default function FiverrPage() {
               <li>Gross total: $200 + $50 + $20 = <strong>$270.00</strong></li>
               <li>Fiverr seller fee (20%): −$54.00</li>
               <li>Net proceeds in balance: <strong>$216.00 (80.0%)</strong></li>
-              <li>With Bank Transfer withdrawal (−$3.00): <strong>$213.00</strong></li>
+              <li>With Local Bank Transfer (−$1.00) or USD Wire / Payoneer Account (−$3.00): <strong>$215.00 / $213.00</strong></li>
             </ul>
             <p className="mt-2.5 font-mono text-[11px] text-stone-500">
               Seller Payout = (Base Order + Extras + Tips) × 80% − Withdrawal Fee
@@ -145,6 +146,33 @@ export default function FiverrPage() {
             <p className="mt-2.5 text-[11px] text-stone-500">
               💡 <strong>Reverse Pricing Tip:</strong> To take home a specific dollar amount, divide by 0.80. For example, to net $200, charge $200 ÷ 0.80 = <strong>$250</strong>.
             </p>
+          </div>
+
+          {/* Withdrawal Methods Reference Table */}
+          <div className="rounded-xl border border-stone-200 bg-white p-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2.5">
+              Fiverr Withdrawal Methods &amp; Fees (Official Schedule)
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left">
+                <thead>
+                  <tr className="border-b border-stone-200 bg-stone-50/70 text-stone-700">
+                    <th className="py-2 px-2.5 font-semibold">Method</th>
+                    <th className="py-2 px-2.5 font-semibold">Fiverr Fee</th>
+                    <th className="py-2 px-2.5 font-semibold">Notes &amp; Minimums</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100 text-stone-600">
+                  {WITHDRAWAL_FEES.map((w) => (
+                    <tr key={w.method} className="hover:bg-stone-50/50">
+                      <td className="py-2 px-2.5 font-medium text-stone-900">{w.provider}</td>
+                      <td className="py-2 px-2.5 font-bold text-stone-900">${w.feeUsd}</td>
+                      <td className="py-2 px-2.5">{w.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="rounded-md border border-stone-200 bg-stone-50/50 p-3 text-xs text-stone-600">
