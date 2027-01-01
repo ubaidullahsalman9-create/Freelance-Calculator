@@ -27,10 +27,10 @@ const TIPS: Record<
   },
   fiverr: {
     badge: "Fee Tip",
-    title: "Reduce withdrawal costs on completed orders",
+    title: "Compare withdrawal fees before cashing out",
     description:
-      "Fiverr charges $3 per direct bank withdrawal. Linking a digital wallet or international account allows you to batch withdrawals and convert at competitive market exchange rates.",
-    linkText: "Explore fee-saving payout options →",
+      "Fiverr withdrawal fees vary by method ($0 for PayPal, $1 for USD bank wire, or $3 for local currency bank transfer and Payoneer account), and providers may also apply FX spreads. Batching withdrawals can help reduce flat per-transfer charges.",
+    linkText: "Explore Payoneer payout options →",
     defaultUrl: "https://www.payoneer.com/",
     provider: "Payoneer",
   },

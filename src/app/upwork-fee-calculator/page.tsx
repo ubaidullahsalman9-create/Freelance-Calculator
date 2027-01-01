@@ -63,7 +63,7 @@ export default function UpworkPage() {
           Upwork Fee Calculator
         </h1>
         <p className="mt-1.5 text-sm text-stone-600 sm:text-base leading-relaxed">
-          Calculate your exact take-home payout after Upwork platform fees, contract bonuses, and local currency conversion.
+          Estimate your take-home payout after Upwork platform fees, contract bonuses, and optional local currency conversion.
         </p>
       </header>
 

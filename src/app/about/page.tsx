@@ -63,9 +63,9 @@ export default function AboutPage() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 font-bold mb-2">
               🔒
             </div>
-            <h3 className="font-semibold text-stone-900">100% Private</h3>
+            <h3 className="font-semibold text-stone-900">Client-Side Calculations</h3>
             <p className="mt-1 text-xs text-stone-600">
-              Every single calculation runs client-side in your browser. We never store or track your rates or earnings.
+              Calculations run locally in your browser. We never upload or store your rates or earnings (see Privacy Policy for aggregate site analytics).
             </p>
           </div>
 

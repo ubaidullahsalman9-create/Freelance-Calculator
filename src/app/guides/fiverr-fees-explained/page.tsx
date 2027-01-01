@@ -173,14 +173,19 @@ export default function FiverrFeesGuide() {
         <section>
           <h2 className="text-xl font-bold text-stone-900 mb-3">Does Fiverr Charge Buyers a Fee Too?</h2>
           <p>
-            Yes. Buyers pay a separate service fee on top of your listed gig price. As of 2026, Fiverr charges buyers:
+            Yes. Buyers pay a separate service fee at checkout on top of your listed gig price, plus a small-order fee on lower-value orders. Fiverr&apos;s{" "}
+            <a
+              href="https://help.fiverr.com/hc/en-us/articles/360010558038"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-700 underline underline-offset-2"
+            >
+              buyer service fee rules
+            </a>{" "}
+            and small-order thresholds vary by region and payment method (for example, around 5.5% on standard orders, with a flat small-order surcharge on smaller purchases).
           </p>
-          <ul className="mt-3 space-y-1.5 list-disc list-inside text-stone-600">
-            <li><strong>5.5%</strong> of the order price for orders above $50</li>
-            <li>A flat <strong>$2.50</strong> on orders of $50 or less</li>
-          </ul>
           <p className="mt-3">
-            This means your $100 gig might cost the buyer $105.50, while you only receive $80. The total platform cut across both sides of the transaction is approximately 25.5% for a $100 order. This is an important consideration when thinking about your gig&apos;s competitiveness.
+            Because buyer fees are added on top of the order price at checkout, they do not reduce your 80% seller payout—though keeping them in mind helps when pricing competitive packages.
           </p>
         </section>
 
@@ -256,7 +261,7 @@ export default function FiverrFeesGuide() {
         <section className="border-t border-stone-200 pt-6">
           <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4">
             <p className="text-xs font-semibold text-blue-900">
-              Use our Fiverr Fee Calculator to instantly see your exact take-home from any Fiverr order, including combined gig + extras + tip scenarios.
+              Use our Fiverr Fee Calculator to estimate your net payout from any Fiverr order, including combined gig + extras + tip scenarios and withdrawal fees.
             </p>
             <Link
               href="/fiverr-fee-calculator"

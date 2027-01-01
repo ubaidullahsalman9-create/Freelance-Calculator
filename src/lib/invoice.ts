@@ -308,6 +308,31 @@ export function checkAmountPaidExcess(
   return null;
 }
 
+/**
+ * Add calendar days to an ISO date string (YYYY-MM-DD) using UTC calendar arithmetic
+ * so local timezone offsets and DST transitions never shift the resulting date.
+ */
+export function addDaysToIsoDate(issueDateIso: string, days: number): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((issueDateIso || "").trim());
+  let year: number;
+  let month: number;
+  let day: number;
+
+  if (match) {
+    year = Number(match[1]);
+    month = Number(match[2]);
+    day = Number(match[3]);
+  } else {
+    const now = new Date();
+    year = now.getFullYear();
+    month = now.getMonth() + 1;
+    day = now.getDate();
+  }
+
+  const utc = new Date(Date.UTC(year, month - 1, day + days));
+  return utc.toISOString().slice(0, 10);
+}
+
 // ============================================================================
 // Draft Storage (localStorage)
 // ============================================================================

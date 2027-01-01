@@ -14,15 +14,15 @@ export const metadata: Metadata = buildPageMetadata("/pakistan-freelancer-tax");
 const RATE_CARD = [
   {
     category: "IT & IT-enabled Services (Computer Software, BPO, Coding)",
-    eligibility: "Active ATL + PSEB Registered + Sales Tax Compliant",
+    eligibility: "Active ATL + Active PSEB Registration + Statutory Return Filing*",
     rate: "0.25%",
-    nature: "Final Tax Regime (Section 154A(2))",
+    nature: "Final Tax Regime* (subject to Sec 154A(2) conditions)",
   },
   {
     category: "IT & IT-enabled Services",
     eligibility: "Active ATL (Without PSEB registration)",
     rate: "1.00%",
-    nature: "Minimum / Adjustable Tax",
+    nature: "Minimum / Final Tax* — confirm classification with tax advisor",
   },
   {
     category: "Other Export Services (Consultancy, Marketing, Accounting)",
@@ -46,14 +46,14 @@ const RATE_CARD = [
 
 const TAX_FAQS = [
   {
-    question: "What is the tax rate on IT export remittances in Pakistan for Tax Year 2027?",
+    question: "What is the tax rate on IT export remittances in Pakistan under Section 154A?",
     answer:
-      "Under Section 154A of the Income Tax Ordinance, 2001 (Finance Act 2026), active filers on the Active Taxpayer List (ATL) who maintain active registration with the Pakistan Software Export Board (PSEB) or PBIT qualify for a 0.25% concessionary withholding tax rate upon realization of proceeds.",
+      "Under Section 154A of the Income Tax Ordinance, 2001, active filers on the Active Taxpayer List (ATL) who hold valid registration with the Pakistan Software Export Board (PSEB) and meet statutory filing conditions may qualify for the 0.25% concessionary withholding rate (extended through Tax Year 2029). Confirm your bank purpose code and eligibility with a qualified tax advisor.",
   },
   {
     question: "Is the 0.25% PSEB tax treated as a Final Tax?",
     answer:
-      "Yes. Under Section 154A(2), tax deducted at source at 0.25% on export proceeds of computer software and IT-enabled services constitutes a full and final discharge of tax liability on those export revenues, provided PSEB registration is maintained and annual sales tax/income tax filings are submitted.",
+      "Under Section 154A(2), the 0.25% deduction on IT/ITeS export proceeds is treated as Final Tax only if statutory conditions are satisfied (including active PSEB registration, timely income tax return filing, and applicable provincial/federal sales tax filings). Unmet conditions can shift treatment—verify your status with a Chartered Accountant.",
   },
   {
     question: "What tax rate applies to IT exporters without PSEB registration?",
@@ -84,7 +84,7 @@ export default function PakistanTaxPage() {
             🇵🇰 Pakistan • FBR Section 154A
           </span>
           <span className="text-xs text-stone-500 font-medium">
-            Tax Year 2027 Official Withholding Rates
+            Section 154A Reference • Verify Eligibility
           </span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
@@ -152,10 +152,10 @@ export default function PakistanTaxPage() {
 
           <div className="rounded-md border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
             <p className="font-semibold">
-              *Notice on Non-Filer &amp; Domestic Rates (Professional Review Recommended):
+              *Notice on Eligibility, Classification &amp; Non-Filer / Domestic Rates (Professional Review Recommended):
             </p>
             <p className="mt-1 text-amber-900 leading-relaxed">
-              The <strong>0.25%</strong> (PSEB-registered IT/ITES export, extended through Tax Year 2029) and <strong>1.00%</strong> (non-PSEB / other export services) rates under Section 154A are directly verified against FBR schedules. However, <strong>2.00% non-filer Tenth Schedule surcharges</strong> and <strong>10%/20% domestic Section 153 withholding</strong> depend on payer classification, ATL timing, and bank purpose codes—always confirm those scenarios with a qualified Chartered Accountant or tax advisor.
+              The <strong>0.25%</strong> (PSEB-registered IT/ITeS export, extended through Tax Year 2029) and <strong>1.00%</strong> (non-PSEB / other export services) rates under Section 154A depend on active PSEB certification, correct SBP export purpose codes, and timely return filings. <strong>Final vs. Minimum/Adjustable classification</strong>, <strong>2.00% non-filer Tenth Schedule surcharges</strong>, and <strong>10%/20% domestic Section 153 withholding</strong> vary by taxpayer status and payer type—always confirm with a qualified Chartered Accountant (ICAP) or tax advisor.
             </p>
           </div>
 

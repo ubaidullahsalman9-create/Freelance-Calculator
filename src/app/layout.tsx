@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import GoogleAnalyticsTracker from "@/components/analytics/GoogleAnalyticsTracker";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -114,6 +115,7 @@ export default function RootLayout({
             gtag('js', new Date());
 
             gtag('config', 'G-0L07XBD601', {
+              send_page_view: false,
               page_location: window.location.origin + window.location.pathname,
               page_path: window.location.pathname
             });
@@ -124,6 +126,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`min-h-screen bg-[#faf8f5] font-sans text-stone-900 antialiased flex flex-col ${jakarta.variable} ${jakarta.className}`}
       >
+        <GoogleAnalyticsTracker />
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
