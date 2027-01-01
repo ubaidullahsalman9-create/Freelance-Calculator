@@ -195,7 +195,7 @@ export default function UpworkFeesGuide() {
           </p>
           <div className="mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
             <p className="text-xs font-semibold text-emerald-900">
-              Use our free Upwork Fee Calculator to instantly see your exact take-home pay — including optional bonus deductions and local currency conversion at your bank&apos;s specific exchange rate.
+              Use our free Upwork Fee Calculator to estimate your take-home pay — including optional bonus deductions and local currency conversion at your bank&apos;s specific exchange rate.
             </p>
             <Link
               href="/upwork-fee-calculator"

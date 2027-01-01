@@ -9,6 +9,7 @@ import {
   calculateTotals,
   validateInvoice,
   checkAmountPaidExcess,
+  addDaysToIsoDate,
   formatCurrency,
   formatCurrencyFromMinor,
   generateInvoiceNumber,
@@ -534,5 +535,25 @@ describe("generateInvoicePdf", () => {
     const doc = generateInvoicePdf(invoice, totals, "a4");
     expect(doc).toBeDefined();
     expect(doc.getNumberOfPages()).toBeGreaterThan(1);
+  });
+});
+
+describe("addDaysToIsoDate (quick payment terms)", () => {
+  it("computes 2026-12-31 + Net 30 as 2027-01-30 without timezone shift", () => {
+    expect(addDaysToIsoDate("2026-12-31", 30)).toBe("2027-01-30");
+  });
+
+  it("handles Due on Receipt (0), Net 7, Net 15, and Net 30 across month and year boundaries", () => {
+    expect(addDaysToIsoDate("2026-12-31", 0)).toBe("2026-12-31");
+    expect(addDaysToIsoDate("2026-12-31", 7)).toBe("2027-01-07");
+    expect(addDaysToIsoDate("2026-12-31", 15)).toBe("2027-01-15");
+    expect(addDaysToIsoDate("2026-01-31", 30)).toBe("2026-03-02");
+  });
+
+  it("handles leap year and non-leap year February boundaries", () => {
+    expect(addDaysToIsoDate("2024-02-28", 1)).toBe("2024-02-29");
+    expect(addDaysToIsoDate("2024-02-28", 2)).toBe("2024-03-01");
+    expect(addDaysToIsoDate("2024-01-31", 30)).toBe("2024-03-01");
+    expect(addDaysToIsoDate("2025-02-28", 1)).toBe("2025-03-01");
   });
 });

@@ -259,7 +259,7 @@ export default function FreelanceInvoiceTemplateGuide() {
             {[
               { icon: "📄", title: "Professional PDF export", desc: "Instant PDF download with no watermarks, no sign-up" },
               { icon: "🧮", title: "Auto-calculated totals", desc: "Tax %, discounts, and partial payments computed instantly" },
-              { icon: "🔐", title: "100% private", desc: "All invoice data stays in your browser — never uploaded" },
+              { icon: "🔐", title: "Client-side drafts", desc: "Invoice data stays in your browser — never uploaded to our servers" },
               { icon: "💱", title: "Multi-currency support", desc: "Bill in USD, EUR, GBP, CAD, AUD, or PKR" },
               { icon: "🏢", title: "Your branding", desc: "Upload your logo; it embeds in the PDF" },
               { icon: "💾", title: "Auto-save drafts", desc: "Browser localStorage preserves your work between sessions" },

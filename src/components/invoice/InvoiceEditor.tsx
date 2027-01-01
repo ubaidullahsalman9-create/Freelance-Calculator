@@ -7,6 +7,7 @@ import {
   calculateTotals,
   validateInvoice,
   checkAmountPaidExcess,
+  addDaysToIsoDate,
   formatCurrency,
   formatCurrencyFromMinor,
   saveDraft,
@@ -482,11 +483,7 @@ export default function InvoiceEditor({
                   key={term.label}
                   type="button"
                   onClick={() => {
-                    const base = invoice.issueDate
-                      ? new Date(`${invoice.issueDate}T00:00:00`)
-                      : new Date();
-                    base.setDate(base.getDate() + term.days);
-                    const nextDue = base.toISOString().slice(0, 10);
+                    const nextDue = addDaysToIsoDate(invoice.issueDate, term.days);
                     setInvoice((prev) => ({ ...prev, dueDate: nextDue }));
                   }}
                   className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-[11px] font-medium text-stone-700 hover:bg-stone-100 hover:border-stone-300 transition-colors cursor-pointer"

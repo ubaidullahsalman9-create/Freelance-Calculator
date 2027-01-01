@@ -17,7 +17,7 @@ export default function DisclaimerPage() {
           Disclaimer
         </h1>
         <p className="mt-2 text-xs text-stone-500">
-          Last updated: November 2026
+          Last updated: January 1, 2027
         </p>
       </header>
 
@@ -58,7 +58,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-base font-bold text-stone-900 mb-2">5. Advertising &amp; Google AdSense</h2>
           <p>
-            FreelanceCalc displays third-party advertisements served by Google AdSense to keep our calculators and PDF export tools 100% free without requiring user registration. Advertisements are clearly labeled and separated from calculator inputs and results. For details on advertising cookies and opt-out choices, please review our{" "}
+            AdSense placements on FreelanceCalc are currently gated and disabled by default on production. When third-party advertisements served by Google AdSense are enabled, they are clearly labeled and separated from calculator inputs and results. For details on advertising cookies and opt-out choices, please review our{" "}
             <Link href="/privacy-policy" className="text-emerald-700 underline">
               Privacy Policy
             </Link>

@@ -73,7 +73,7 @@ export default function HowToTrackFreelanceHoursGuide() {
       <div className="mb-8 rounded-xl border border-blue-200 bg-blue-50/60 p-5">
         <p className="text-sm font-semibold text-blue-900">Need a free time card right now?</p>
         <p className="mt-1 text-xs text-blue-800 leading-relaxed">
-          Use our browser-based time card calculator. Log your work sessions, breaks, and hourly rate — then export a professional PDF or CSV timesheet. No sign-up. 100% private.
+          Use our browser-based time card calculator. Log your work sessions, breaks, and hourly rate — then export a professional PDF or CSV timesheet. No sign-up required; entries stay in your browser.
         </p>
         <Link
           href="/time-card-calculator"

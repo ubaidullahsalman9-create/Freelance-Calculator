@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-xs text-stone-500">
-          Last Updated: October 24, 2026
+          Last Updated: January 1, 2027
         </p>
       </header>
 
@@ -31,10 +31,10 @@ export default function PrivacyPolicyPage() {
 
         <section className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
           <h2 className="text-base font-bold text-emerald-900">
-            🔒 Core Guarantee: Zero Storage of Financial Inputs
+            🔒 Local Processing of Financial Inputs
           </h2>
           <p className="mt-1 text-xs text-emerald-800 leading-relaxed">
-            All calculations performed on FreelanceCalc—including project rates, bonuses, platform percentages, and currency exchange figures—are processed entirely inside your local browser via JavaScript. <strong>We do not transmit, log, store, or sell any financial figures you enter.</strong>
+            All calculations performed on FreelanceCalc—including project rates, invoices, timesheets, bonuses, and currency exchange figures—run locally in your browser via JavaScript. <strong>We do not upload, store, or sell the financial figures you enter.</strong> Separate from calculator inputs, we collect standard web server logs and aggregate page-view analytics as described below.
           </p>
         </section>
 
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-base font-bold text-stone-900 mb-2">3. Google Analytics (gtag.js)</h2>
           <p>
-            We use Google Analytics to understand aggregate page visits across our calculators. Our analytics configuration strips URL query parameters and hash fragments from <code>page_location</code> so that calculator inputs or shared scenario links are not transmitted to Google Analytics. You can review how Google uses data when you use partner sites at:{" "}
+            We use Google Analytics 4 to measure aggregate page visits and SPA navigation across our calculators. Automatic page views are disabled in favor of explicit route-level events that strip URL query parameters and hash fragments from <code>page_location</code> and <code>page_referrer</code>, ensuring calculator inputs and shared scenario links (<code>#scenario=...</code>) are not transmitted to Google Analytics. You can review how Google uses data when you use partner sites at:{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"
@@ -71,9 +71,9 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-bold text-stone-900 mb-2">4. Google AdSense & Third-Party Advertising</h2>
+          <h2 className="text-base font-bold text-stone-900 mb-2">4. Google AdSense &amp; Third-Party Advertising</h2>
           <p>
-            Google is a third-party vendor on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to freelancecalc.app and other sites on the internet.
+            AdSense ad slots on FreelanceCalc are gated behind an environment flag and are currently disabled on production. When advertising is enabled, Google may use cookies (such as DART cookies) to serve ads based on your visits to this and other websites.
           </p>
           <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-stone-600">
             <li>

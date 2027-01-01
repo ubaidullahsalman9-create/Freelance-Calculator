@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata("/fiverr-fee-calculator");
 
 const FIVERR_FAQS = [
   {
-    question: "What is Fiverr's standard seller fee in 2026?",
+    question: "What is Fiverr's standard seller fee?",
     answer:
       "According to Fiverr's official Help Center, Fiverr takes a flat 20% platform commission on all completed orders. The seller receives 80% of the total purchase amount credited to their revenues balance.",
   },
@@ -26,7 +26,7 @@ const FIVERR_FAQS = [
   {
     question: "How do buyer checkout fees affect seller earnings?",
     answer:
-      "Buyer service fees (charged to clients at checkout) are paid entirely by the client on top of the gig price. They are separate from the seller commission and do not reduce the seller's 80% share.",
+      "Buyer service fees (charged to clients at checkout, including any applicable small-order fee) are paid by the client on top of the gig price. They are separate from the seller commission and do not reduce the seller's 80% share.",
   },
   {
     question: "What are the fees for withdrawing earnings from Fiverr?",
@@ -41,7 +41,7 @@ export default function FiverrPage() {
       <BreadcrumbSchema items={[{ name: "Fiverr Fee Calculator", path: "/fiverr-fee-calculator" }]} />
       <WebApplicationSchema
         name="Fiverr Fee Calculator"
-        description="Calculate exact seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."
+        description="Estimate seller take-home pay after Fiverr's 20% commission across orders, extras, tips, and withdrawal methods."
         url={`${SITE_URL}/fiverr-fee-calculator`}
       />
 
@@ -52,14 +52,14 @@ export default function FiverrPage() {
             Fiverr • 20% Standard
           </span>
           <span className="text-xs text-stone-500 font-medium">
-            Applies to base orders, gig extras & tips
+            Applies to base orders, gig extras &amp; tips
           </span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
           Fiverr Fee Calculator
         </h1>
         <p className="mt-1.5 text-sm text-stone-600 sm:text-base leading-relaxed">
-          See your exact net revenue after Fiverr&apos;s 20% platform commission and payment withdrawal fees.
+          Estimate your net seller revenue after Fiverr&apos;s 20% platform commission, withdrawal charges, and optional local currency conversion.
         </p>
       </header>
 
@@ -89,7 +89,7 @@ export default function FiverrPage() {
         </h2>
         <div className="mt-3 space-y-4 text-sm leading-relaxed text-stone-600">
           <p>
-            When an order is completed, Fiverr automatically takes 20% of the total amount billed to the buyer. You receive 80% in your revenues balance. These funds clear after a standard 14-day clearance window (7 days for Top Rated Sellers).
+            When an order is completed, Fiverr automatically takes 20% of the total amount billed to the buyer. You receive 80% in your revenues balance. These funds clear after a standard 14-day clearance window (7 days for Top Rated Sellers, Seller Plus, and Pro sellers).
           </p>
 
           <div className="rounded-md border border-stone-200 bg-stone-50/70 p-3.5 text-xs text-stone-700">
@@ -106,24 +106,12 @@ export default function FiverrPage() {
             <p className="mt-2.5 font-mono text-[11px] text-stone-500">
               Seller Payout = (Base Order + Extras + Tips) × 80% − Withdrawal Fee
             </p>
-            <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
           </div>
 
           {/* Quick Fee Reference Table */}
           <div className="rounded-xl border border-stone-200 bg-white p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-2.5">
-              Fiverr 20% Earnings Breakdown Table
+              Fiverr 20% Seller Earnings Breakdown Table
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
@@ -132,55 +120,29 @@ export default function FiverrPage() {
                     <th className="py-2 px-2.5 font-semibold">Order / Tip Amount</th>
                     <th className="py-2 px-2.5 font-semibold">Fiverr Cut (20%)</th>
                     <th className="py-2 px-2.5 font-semibold">Seller Keeps (80%)</th>
-                    <th className="py-2 px-2.5 font-semibold">Buyer Pays (~5.5%)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100 text-stone-600">
                   {[
-                    ["$10.00", "−$2.00", "$8.00", "$12.50"],
-                    ["$25.00", "−$5.00", "$20.00", "$27.50"],
-                    ["$50.00", "−$10.00", "$40.00", "$52.50"],
-                    ["$100.00", "−$20.00", "$80.00", "$105.50"],
-                    ["$250.00", "−$50.00", "$200.00", "$263.75"],
-                    ["$500.00", "−$100.00", "$400.00", "$527.50"],
-                    ["$1,000.00", "−$200.00", "$800.00", "$1,055.00"],
-                  ].map(([order, cut, keep, buyer], i) => (
+                    ["$10.00", "−$2.00", "$8.00"],
+                    ["$25.00", "−$5.00", "$20.00"],
+                    ["$50.00", "−$10.00", "$40.00"],
+                    ["$100.00", "−$20.00", "$80.00"],
+                    ["$250.00", "−$50.00", "$200.00"],
+                    ["$500.00", "−$100.00", "$400.00"],
+                    ["$1,000.00", "−$200.00", "$800.00"],
+                  ].map(([order, cut, keep], i) => (
                     <tr key={i} className="hover:bg-stone-50/50">
                       <td className="py-2 px-2.5 font-medium text-stone-900">{order}</td>
                       <td className="py-2 px-2.5 text-rose-600 font-medium">{cut}</td>
                       <td className="py-2 px-2.5 text-emerald-700 font-bold">{keep}</td>
-                      <td className="py-2 px-2.5 text-stone-500">{buyer}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
-          </div>
+            </div>
             <p className="mt-2.5 text-[11px] text-stone-500">
-              💡 <strong>Reverse Pricing Tip:</strong> To take home a specific dollar amount, divide by 0.80. For example, to net $200, charge $200 ÷ 0.80 = <strong>$250</strong>.
-            </p>
-            <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
+              💡 <strong>Reverse Pricing Tip:</strong> To take home a specific dollar amount before withdrawal charges, divide by 0.80. For example, to net $200, charge $200 ÷ 0.80 = <strong>$250</strong>.
             </p>
           </div>
 
@@ -208,19 +170,7 @@ export default function FiverrPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
-          </div>
+            </div>
             <p className="mt-2.5 text-[11px] text-stone-500">
               <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
               <a
@@ -237,36 +187,24 @@ export default function FiverrPage() {
 
           <div className="rounded-md border border-stone-200 bg-stone-50/50 p-3 text-xs text-stone-600">
             <p className="font-medium text-stone-800">
-              Seller commission vs Buyer checkout fee:
+              Seller commission vs. buyer checkout fees:
             </p>
             <p className="mt-1 text-stone-500">
-              Fiverr also charges buyers a separate service fee at checkout (e.g., $2.50 on small orders or around 5.5% on higher orders). This buyer fee is paid entirely by the client on top of the order total and does not affect your 80% payout.
-            </p>
-            <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
+              Fiverr also charges buyers a separate service fee (and an additional small-order fee on lower-value orders) at checkout; exact buyer fee percentages and thresholds vary by Fiverr policy and region. Because buyer fees are paid on top of the order total, they do not reduce your 80% seller payout.
             </p>
           </div>
 
           <p className="text-xs text-stone-500">
-            Official source: Sourced from{" "}
+            Official sources: Sourced from{" "}
             <a
               href="https://help.fiverr.com/hc/en-us/articles/360010776317"
               target="_blank"
               rel="noopener noreferrer"
               className="text-stone-800 underline underline-offset-2 hover:text-[#385842]"
             >
-              Fiverr Help Center — Service Fees
-            </a>{" "}
-            and{" "}
+              Fiverr Help Center — Seller Service Fees
+            </a>
+            ,{" "}
             <a
               href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
               target="_blank"
@@ -274,6 +212,15 @@ export default function FiverrPage() {
               className="text-stone-800 underline underline-offset-2 hover:text-[#385842]"
             >
               Payoneer &amp; Bank Withdrawal Documentation
+            </a>
+            , and{" "}
+            <a
+              href="https://help.fiverr.com/hc/en-us/articles/360010558038"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-stone-800 underline underline-offset-2 hover:text-[#385842]"
+            >
+              Buyer Service Fees
             </a>
             .
           </p>
@@ -288,74 +235,38 @@ export default function FiverrPage() {
                 <p className="mt-0.5 text-xs text-blue-800">
                   Read how the 20% commission affects base gigs, package extras, tips, and pricing formulas.
                 </p>
-                <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
-          </div>
+              </div>
               <Link
                 href="/guides/fiverr-fees-explained"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-800 transition-colors shrink-0"
               >
                 Read Fiverr Guide →
               </Link>
-              <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
-          </div>
-            <p className="mt-2.5 text-[11px] text-stone-500">
-              <strong>Note on Fiverr documentation:</strong> Fiverr&apos;s general withdrawal help page and its{" "}
-              <a
-                href="https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-stone-800"
-              >
-                detailed Payoneer payout guide
-              </a>{" "}
-              list slightly different bank-transfer labels/tiers by country ($3 local currency bank transfer, $1 USD bank wire, $3 Payoneer account). Use the calculator&apos;s override toggle if your Fiverr Earnings screen shows a different fee.
-            </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQs Section with FAQPage Schema */}
+      {/* FAQs Section */}
       <FaqSection items={FIVERR_FAQS} />
 
       {/* Related Calculators */}
       <RelatedLinks
         links={[
           {
+            href: "/payout-planner",
+            label: "Payout Planner",
+            description: "Estimate end-to-end net payout with FX spreads and taxes",
+          },
+          {
             href: "/upwork-fee-calculator",
             label: "Upwork Fees",
-            description: "Calculate Upwork's 0%–15% per-contract fee",
+            description: "Calculate Upwork's 0%–15% marketplace and Direct Contract fees",
           },
           {
             href: "/usd-to-pkr-calculator",
             label: "Currency Converter",
             description: "Convert net USD earnings into local currencies (PKR, INR, PHP, EUR, GBP)",
-          },
-          {
-            href: "/pakistan-freelancer-tax",
-            label: "Pakistan Tax",
-            description: "Calculate withholding tax under FBR Section 154A",
           },
           {
             href: "/guides/fiverr-fees-explained",

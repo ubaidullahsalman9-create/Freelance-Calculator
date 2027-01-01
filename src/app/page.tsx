@@ -28,7 +28,7 @@ const PLATFORM_TOOLS = [
     badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
     fee: "0%–15% • 5% Direct",
     title: "Upwork Fee Calculator",
-    subtitle: "Calculate your exact take-home pay on Upwork marketplace contracts (0%–15%) and Direct Contracts (5% standard, 0% Freelancer Plus).",
+    subtitle: "Estimate your take-home pay on Upwork marketplace contracts (0%–15%) and Direct Contracts (5% standard, 0% Freelancer Plus).",
     features: [
       "Marketplace (0%–15%) & Direct Contracts (5% / 0%)",
       "Bonus & target-net reverse pricing mode",
@@ -183,14 +183,14 @@ export default function HomePage() {
       <section className="mb-10 text-center sm:text-left">
         <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-700 shadow-xs">
           <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>100% Free • Updated 2026 Platform Rules</span>
+          <span>100% Free • Verified Platform &amp; Tax Schedules</span>
         </div>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
           Know your real freelance earnings.
         </h1>
         <p className="mt-2.5 max-w-2xl text-base text-stone-600 sm:text-lg leading-relaxed">
-          See exactly how much hits your bank account after platform commissions, withdrawal fees, exchange rates, and taxes.
+          Estimate how much reaches your bank account after platform commissions, withdrawal fees, exchange rates, and taxes.
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-3">
